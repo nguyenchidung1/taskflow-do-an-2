@@ -86,20 +86,33 @@ async function napDuLieuMauVaoMysql(ketNoi) {
 }
 
 async function khoiTaoCsdl() {
+  const mayChu = (process.env.CSDL_MAY_CHU || 'localhost').trim();
+  const cong = Number(process.env.CSDL_CONG || 3306);
+  const taiKhoan = (process.env.CSDL_TAI_KHOAN || 'root').trim();
+  const matKhau = process.env.CSDL_MAT_KHAU || '';
+  const tenDb = (process.env.CSDL_TEN_DB || 'taskflow_csdl').trim();
+  const laMayChuTuXa = mayChu !== 'localhost' && mayChu !== '127.0.0.1';
+  const dungSsl = process.env.CSDL_SSL === 'true' || (laMayChuTuXa && process.env.CSDL_SSL !== 'false');
+
   const cauHinh = {
-    host: process.env.CSDL_MAY_CHU || 'localhost',
-    port: Number(process.env.CSDL_CONG || 3306),
-    user: process.env.CSDL_TAI_KHOAN || 'root',
-    password: process.env.CSDL_MAT_KHAU || '',
-    multipleStatements: true
+    host: mayChu,
+    port: cong,
+    user: taiKhoan,
+    password: matKhau,
+    multipleStatements: true,
+    connectTimeout: 10000,
+    ...(dungSsl ? { ssl: { rejectUnauthorized: false } } : {})
   };
-  const tenDb = process.env.CSDL_TEN_DB || 'taskflow_csdl';
 
   try {
-    const ketNoiTam = await mysql.createConnection(cauHinh);
-    const noiDungSql = fs.readFileSync(DUONG_DAN_SQL, 'utf8');
-    await ketNoiTam.query(noiDungSql);
-    await ketNoiTam.end();
+    // Nếu là máy chủ cục bộ (XAMPP) thì tự tạo database nếu chưa có
+    if (!laMayChuTuXa) {
+      const ketNoiTam = await mysql.createConnection(cauHinh);
+      await ketNoiTam.query(
+        `CREATE DATABASE IF NOT EXISTS \`${tenDb}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
+      );
+      await ketNoiTam.end();
+    }
 
     nhomKetNoiMysql = mysql.createPool({
       ...cauHinh,
@@ -108,13 +121,25 @@ async function khoiTaoCsdl() {
       connectionLimit: 10
     });
 
+    // Tách và chạy các lệnh CREATE TABLE từ tệp cau_truc_csdl.sql (bỏ dòng CREATE DATABASE / USE cứng)
+    const noiDungSql = fs.readFileSync(DUONG_DAN_SQL, 'utf8');
+    const sqlTaoBang = noiDungSql
+      .replace(/CREATE DATABASE[\s\S]*?;/gi, '')
+      .replace(/USE\s+[^\s;]+;/gi, '')
+      .trim();
+
+    if (sqlTaoBang) {
+      await nhomKetNoiMysql.query(sqlTaoBang);
+    }
+
     await napDuLieuMauVaoMysql(nhomKetNoiMysql);
     dungMysql = true;
-    thongBaoKetNoi = `MySQL (${cauHinh.host}:${cauHinh.port}/${tenDb})`;
+    thongBaoKetNoi = `MySQL (${mayChu}:${cong}/${tenDb})`;
   } catch (loi) {
+    console.warn('[Cảnh báo kết nối MySQL]:', loi.message);
     dungMysql = false;
     docTepJson();
-    thongBaoKetNoi = 'Tệp JSON cục bộ (Chưa bật MySQL trong XAMPP)';
+    thongBaoKetNoi = 'Tệp JSON cục bộ (Chưa bật MySQL)';
   }
 
   return { dungMysql, thongBaoKetNoi };

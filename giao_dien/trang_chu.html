@@ -28,27 +28,27 @@
       </div>
 
       <!-- Biểu mẫu Đăng nhập -->
-      <form id="bieuMauDangNhap" onsubmit="xuLyDangNhap(event)">
+      <form id="bieuMauDangNhap" onsubmit="xuLyDangNhap(event)" autocomplete="off">
         <div class="nhom-nhap">
           <label for="oEmailDangNhap">Địa chỉ Email</label>
-          <input type="email" id="oEmailDangNhap" class="o-nhap" value="dung@taskflow.vn" required />
+          <input type="email" id="oEmailDangNhap" class="o-nhap" placeholder="Nhập địa chỉ email của bạn..." required />
         </div>
         <div class="nhom-nhap">
           <label for="oMatKhauDangNhap">Mật khẩu</label>
-          <input type="password" id="oMatKhauDangNhap" class="o-nhap" value="123456" required />
+          <input type="password" id="oMatKhauDangNhap" class="o-nhap" placeholder="Nhập mật khẩu..." required />
         </div>
         <button type="submit" class="nut nut-chinh nut-rong">Đăng nhập vào hệ thống</button>
       </form>
 
       <!-- Biểu mẫu Đăng ký -->
-      <form id="bieuMauDangKy" class="an" onsubmit="xuLyDangKy(event)">
+      <form id="bieuMauDangKy" class="an" onsubmit="xuLyDangKy(event)" autocomplete="off">
         <div class="nhom-nhap">
           <label for="oHoTenDangKy">Họ và tên *</label>
           <input type="text" id="oHoTenDangKy" class="o-nhap" placeholder="Ví dụ: Nguyễn Văn A" required />
         </div>
         <div class="nhom-nhap">
           <label for="oEmailDangKy">Địa chỉ Email *</label>
-          <input type="email" id="oEmailDangKy" class="o-nhap" placeholder="tenban@taskflow.vn" required />
+          <input type="email" id="oEmailDangKy" class="o-nhap" placeholder="tenban@gmail.com" required />
         </div>
         <div class="nhom-nhap">
           <label for="oVaiTroDangKy">Vai trò chuyên môn</label>
@@ -67,13 +67,6 @@
         </div>
         <button type="submit" class="nut nut-chinh nut-rong">Tạo tài khoản & Truy cập ngay</button>
       </form>
-
-      <div class="goi-y-demo">
-        <strong>Tài khoản mẫu có sẵn (Mật khẩu chung: <code>123456</code>)</strong>
-        <div>• Nhóm trưởng: <code>dung@taskflow.vn</code></div>
-        <div>• Frontend: <code>anh@taskflow.vn</code> | Backend: <code>nam@taskflow.vn</code></div>
-        <div>• Kiểm thử QA: <code>vy@taskflow.vn</code></div>
-      </div>
     </div>
   </section>
 
