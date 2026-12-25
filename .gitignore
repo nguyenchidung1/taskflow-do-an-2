@@ -1,0 +1,5 @@
+node_modules/
+.env
+co_so_du_lieu/du_lieu_du_phong.json
+tep_tai_len/*
+!tep_tai_len/.gitkeep

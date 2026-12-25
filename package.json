@@ -1,0 +1,25 @@
+{
+  "name": "taskflow-quan-ly-cong-viec-kanban",
+  "version": "1.0.0",
+  "description": "Hệ thống web quản lý công việc và theo dõi tiến độ dự án theo mô hình Kanban (TaskFlow - Đồ Án 2)",
+  "main": "may_chu.js",
+  "scripts": {
+    "start": "node may_chu.js",
+    "dev": "node --watch may_chu.js"
+  },
+  "keywords": [
+    "kanban",
+    "taskflow",
+    "quan-ly-cong-viec",
+    "do-an-2"
+  ],
+  "author": "Nguyen Chi Dung - DH23TIN08",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.5"
+  }
+}
