@@ -1,8 +1,12 @@
 // ============================================================================
-// ĐIỀU KHIỂN CHÍNH: XÁC THỰC, QUẢN LÝ DỰ ÁN & THÀNH VIÊN NHÓM
+// ĐIỀU KHIỂN CHÍNH: GIAO DIỆN SÁNG/TỐI, PHÍM TẮT, XÁC THỰC, DỰ ÁN & THÀNH VIÊN
 // ============================================================================
 
+const MAU_CHAM_DU_AN = ['#6366f1', '#10b981', '#f59e0b', '#ec4899', '#06b6d4', '#8b5cf6'];
+
 window.addEventListener('DOMContentLoaded', async () => {
+  apDungCheDoGiaoDien();
+  khoiTaoPhimTat();
   await kiemTraTrangThaiCsdl();
 
   if (trangThaiUngDung.maPhien) {
@@ -19,14 +23,100 @@ window.addEventListener('DOMContentLoaded', async () => {
   hienManHinhXacThuc();
 });
 
+// ============================================================================
+// CHẾ ĐỘ SÁNG / TỐI (LIGHT & DARK MODE) + PHÍM TẮT + RESPONSIVE SIDEBAR
+// ============================================================================
+function apDungCheDoGiaoDien() {
+  document.body.classList.toggle('che-do-toi', trangThaiUngDung.cheDoToi);
+  const bieuTuongMatTroi =
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+  const bieuTuongMatTrang =
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+  document.querySelectorAll('.icon-che-do-toi').forEach(el => {
+    el.innerHTML = trangThaiUngDung.cheDoToi ? bieuTuongMatTroi : bieuTuongMatTrang;
+  });
+}
+
+function chuyenDoiCheDoGiaoDien() {
+  trangThaiUngDung.cheDoToi = !trangThaiUngDung.cheDoToi;
+  localStorage.setItem('taskflow_giao_dien', trangThaiUngDung.cheDoToi ? 'toi' : 'sang');
+  apDungCheDoGiaoDien();
+
+  if (trangThaiUngDung.cheDoXem === 'thong_ke' && trangThaiUngDung.duLieuThongKeGanNhat) {
+    veBieuDoChartJs(trangThaiUngDung.duLieuThongKeGanNhat);
+  }
+}
+
+function daoHienMatKhau(idOInput, nutBam) {
+  const oNhap = document.getElementById(idOInput);
+  if (!oNhap) return;
+  const dangAn = oNhap.type === 'password';
+  oNhap.type = dangAn ? 'text' : 'password';
+  nutBam.innerHTML = dangAn
+    ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>'
+    : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+}
+
+function dongMoThanhBenDiDong(mo) {
+  const thanhBen = document.getElementById('thanhBenChinh');
+  const lopPhu = document.getElementById('lopPhuThanhBen');
+  if (!thanhBen || !lopPhu) return;
+  thanhBen.classList.toggle('dang-mo', Boolean(mo));
+  lopPhu.classList.toggle('an', !mo);
+}
+
+function xuLyBamNenHopThoai(suKien, idHopThoai) {
+  if (suKien.target && suKien.target.id === idHopThoai) {
+    document.getElementById(idHopThoai).classList.add('an');
+  }
+}
+
+function khoiTaoPhimTat() {
+  document.addEventListener('keydown', suKien => {
+    if (suKien.key === 'Escape') {
+      dongHopThoaiCongViec();
+      dongHopThoaiDuAn();
+      dongHopThoaiThanhVien();
+      dongMoThanhBenDiDong(false);
+      return;
+    }
+
+    const theDangChon = document.activeElement;
+    const dangNhapLieu =
+      theDangChon &&
+      (theDangChon.tagName === 'INPUT' ||
+        theDangChon.tagName === 'TEXTAREA' ||
+        theDangChon.tagName === 'SELECT' ||
+        theDangChon.isContentEditable);
+
+    if (dangNhapLieu || document.getElementById('manHinhUngDung').classList.contains('an')) {
+      return;
+    }
+
+    if ((suKien.key === 'n' || suKien.key === 'N') && trangThaiUngDung.maDuAnDangChon) {
+      suKien.preventDefault();
+      moHopThoaiTaoCongViec('can_lam');
+    } else if (suKien.key === '/') {
+      const oTim = document.getElementById('oTimKiemCongViec');
+      if (oTim && trangThaiUngDung.cheDoXem !== 'thong_ke') {
+        suKien.preventDefault();
+        oTim.focus();
+      }
+    }
+  });
+}
+
 async function kiemTraTrangThaiCsdl() {
   try {
     const tt = await goiApi('/api/trang-thai-he-thong');
     const khung = document.getElementById('hienThiTrangThaiCsdl');
     if (khung) {
+      const chuGon = tt.dungMysql ? 'MySQL Cloud đã kết nối' : tt.thongBaoKetNoi;
+      khung.title = tt.thongBaoKetNoi;
       khung.innerHTML = `
         <span class="cham-trang-thai ${tt.dungMysql ? '' : 'du-phong'}"></span>
-        <span>${chongXss(tt.thongBaoKetNoi)}</span>
+        <span class="chu-trang-thai-csdl">${chongXss(chuGon)}</span>
       `;
     }
   } catch (loi) {
@@ -34,12 +124,24 @@ async function kiemTraTrangThaiCsdl() {
   }
 }
 
+// ============================================================================
+// XÁC THỰC TÀI KHOẢN (ĐĂNG NHẬP / ĐĂNG KÝ / ĐĂNG XUẤT)
+// ============================================================================
 function chuyenTabXacThuc(tab) {
   const laDangNhap = tab === 'dang_nhap';
   document.getElementById('nutTabDangNhap').classList.toggle('dang-chon', laDangNhap);
   document.getElementById('nutTabDangKy').classList.toggle('dang-chon', !laDangNhap);
   document.getElementById('bieuMauDangNhap').classList.toggle('an', !laDangNhap);
   document.getElementById('bieuMauDangKy').classList.toggle('an', laDangNhap);
+
+  const tieuDe = document.getElementById('tieuDeChaoXacThuc');
+  const moTa = document.getElementById('moTaChaoXacThuc');
+  if (tieuDe && moTa) {
+    tieuDe.textContent = laDangNhap ? 'Chào mừng trở lại' : 'Tạo tài khoản mới';
+    moTa.textContent = laDangNhap
+      ? 'Đăng nhập để tiếp tục quản lý các bảng Kanban của nhóm.'
+      : 'Đăng ký miễn phí để khởi tạo dự án và cộng tác ngay cùng đội ngũ.';
+  }
 }
 
 async function xuLyDangNhap(suKien) {
@@ -117,6 +219,9 @@ async function vaoKhongGianLamViec() {
   await taiDuLieuTongQuan();
 }
 
+// ============================================================================
+// TẢI DỮ LIỆU TỔNG QUAN & CHỌN DỰ ÁN
+// ============================================================================
 async function taiDuLieuTongQuan() {
   const [kqNguoiDung, kqDuAn] = await Promise.all([
     goiApi('/api/nguoi-dung'),
@@ -125,6 +230,11 @@ async function taiDuLieuTongQuan() {
 
   trangThaiUngDung.danhSachNguoiDung = kqNguoiDung.nguoi_dung || [];
   trangThaiUngDung.danhSachDuAn = kqDuAn.du_an || [];
+
+  const elTongDa = document.getElementById('tongSoDuAnBen');
+  const elTongTv = document.getElementById('tongSoThanhVienHeThong');
+  if (elTongDa) elTongDa.textContent = trangThaiUngDung.danhSachDuAn.length;
+  if (elTongTv) elTongTv.textContent = trangThaiUngDung.danhSachNguoiDung.length;
 
   const daTonTai = trangThaiUngDung.danhSachDuAn.some(d => d.ma_du_an === trangThaiUngDung.maDuAnDangChon);
   if (!daTonTai) {
@@ -141,27 +251,50 @@ async function taiDuLieuTongQuan() {
 
 function veDanhSachDuAnBenTrai() {
   const dsEl = document.getElementById('danhSachDuAn');
+  if (!dsEl) return;
+
+  if (trangThaiUngDung.danhSachDuAn.length === 0) {
+    dsEl.innerHTML = `<li class="chu-mo" style="padding:12px 6px; text-align:center;">Chưa có dự án nào. Nhấn "+ Tạo mới" để bắt đầu.</li>`;
+    return;
+  }
+
   dsEl.innerHTML = trangThaiUngDung.danhSachDuAn
-    .map(da => `
-      <li class="muc-du-an ${da.ma_du_an === trangThaiUngDung.maDuAnDangChon ? 'dang-chon' : ''}"
-          onclick="chonDuAn('${da.ma_du_an}')">
-        <span class="ten-muc-du-an">${chongXss(da.ten_du_an)}</span>
-        <span class="nhan-tien-do">${da.phan_tram_hoan_thanh || 0}%</span>
-      </li>
-    `)
+    .map((da, chiSo) => {
+      const phanTram = da.phan_tram_hoan_thanh || 0;
+      const mauCham = MAU_CHAM_DU_AN[chiSo % MAU_CHAM_DU_AN.length];
+      return `
+        <li class="muc-du-an ${da.ma_du_an === trangThaiUngDung.maDuAnDangChon ? 'dang-chon' : ''}"
+            onclick="chonDuAn('${da.ma_du_an}')">
+          <div class="dong-tren-muc-du-an">
+            <div class="nhom-ten-muc-du-an">
+              <span class="cham-du-an" style="background:${da.ma_du_an === trangThaiUngDung.maDuAnDangChon ? '#fff' : mauCham};"></span>
+              <span class="ten-muc-du-an" title="${chongXss(da.ten_du_an)}">${chongXss(da.ten_du_an)}</span>
+            </div>
+            <span class="nhan-tien-do">${phanTram}%</span>
+          </div>
+          <div class="ray-tien-do-ben">
+            <div class="muc-tien-do-ben" style="width:${phanTram}%;"></div>
+          </div>
+        </li>
+      `;
+    })
     .join('');
 }
 
 async function chonDuAn(maDuAn) {
   trangThaiUngDung.maDuAnDangChon = maDuAn;
+  dongMoThanhBenDiDong(false);
   veDanhSachDuAnBenTrai();
 
   const duAn = trangThaiUngDung.danhSachDuAn.find(d => d.ma_du_an === maDuAn);
   if (!duAn) return;
 
-  document.getElementById('tenDuAnDangChon').textContent = `${duAn.ten_du_an} (${duAn.ma_ky_hieu})`;
+  const elMaKyHieu = document.getElementById('nhanMaKyHieuDuAn');
+  if (elMaKyHieu) elMaKyHieu.textContent = duAn.ma_ky_hieu || 'TF';
+
+  document.getElementById('tenDuAnDangChon').textContent = duAn.ten_du_an;
   document.getElementById('moTaDuAnDangChon').textContent =
-    `${duAn.mo_ta || 'Không có mô tả'}  •  Thời gian: ${duAn.ngay_bat_dau || '---'} → ${duAn.ngay_ket_thuc || '---'}`;
+    `${duAn.mo_ta || 'Không có mô tả'}  •  Thời gian: ${dinhDangNgayHienThi(duAn.ngay_bat_dau) || '---'} → ${dinhDangNgayHienThi(duAn.ngay_ket_thuc) || '---'}`;
 
   const dsThanhVien = duAn.danh_sach_thanh_vien || [];
   document.getElementById('soLuongThanhVien').textContent = dsThanhVien.length;
@@ -169,8 +302,9 @@ async function chonDuAn(maDuAn) {
   document.getElementById('thanhAnhThanhVien').innerHTML = dsThanhVien
     .map(tv => `
       <div class="anh-dai-dien"
-           title="${chongXss(tv.ho_ten)} (${chongXss(tv.vai_tro_trong_du_an)})"
-           style="background: ${tv.mau_anh_dai_dien || '#4f46e5'}; width: 28px; height: 28px; font-size: 12px;">
+           onclick="locNhanhTheoThanhVien('${tv.ma_nguoi_dung}')"
+           title="Lọc việc của ${chongXss(tv.ho_ten)} (${chongXss(tv.vai_tro_trong_du_an)})"
+           style="background: ${tv.mau_anh_dai_dien || '#4f46e5'}; width: 29px; height: 29px; font-size: 11.5px;">
         ${layChuCaiDau(tv.ho_ten)}
       </div>
     `)
@@ -185,6 +319,13 @@ async function chonDuAn(maDuAn) {
   if (trangThaiUngDung.cheDoXem === 'thong_ke') {
     await taiBaoCaoThongKe();
   }
+}
+
+function locNhanhTheoThanhVien(maNguoiDung) {
+  const boLocTv = document.getElementById('locNguoiPhuTrach');
+  if (!boLocTv) return;
+  boLocTv.value = boLocTv.value === maNguoiDung ? 'tat_ca' : maNguoiDung;
+  veGiaoDienCongViec();
 }
 
 // ============================================================================
@@ -216,7 +357,8 @@ function moHopThoaiSuaDuAn() {
 }
 
 function dongHopThoaiDuAn() {
-  document.getElementById('hopThoaiDuAn').classList.add('an');
+  const modal = document.getElementById('hopThoaiDuAn');
+  if (modal) modal.classList.add('an');
 }
 
 async function xuLyLuuDuAn(suKien) {
@@ -284,7 +426,7 @@ function veDanhSachThanhVienModal(duAn) {
     .map(tv => `
       <li class="muc-danh-sach">
         <div style="display: flex; align-items: center; gap: 10px;">
-          <div class="anh-dai-dien" style="background: ${tv.mau_anh_dai_dien || '#4f46e5'}; width: 30px; height: 30px; font-size: 12px;">
+          <div class="anh-dai-dien" style="background: ${tv.mau_anh_dai_dien || '#4f46e5'}; width: 32px; height: 32px; font-size: 12px;">
             ${layChuCaiDau(tv.ho_ten)}
           </div>
           <div>
@@ -292,14 +434,15 @@ function veDanhSachThanhVienModal(duAn) {
             <div class="chu-mo" style="font-size: 12px;">${chongXss(tv.email)} • Vai trò: <b>${chongXss(tv.vai_tro_trong_du_an)}</b></div>
           </div>
         </div>
-        <button class="nut nut-nguy-hiem nut-nho" onclick="xuLyXoaThanhVien('${tv.ma_nguoi_dung}')">Xóa</button>
+        <button type="button" class="nut nut-nguy-hiem nut-nho" onclick="xuLyXoaThanhVien('${tv.ma_nguoi_dung}')">Xóa</button>
       </li>
     `)
     .join('');
 }
 
 function dongHopThoaiThanhVien() {
-  document.getElementById('hopThoaiThanhVien').classList.add('an');
+  const modal = document.getElementById('hopThoaiThanhVien');
+  if (modal) modal.classList.add('an');
 }
 
 async function xuLyThemThanhVien(suKien) {

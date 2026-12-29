@@ -3,96 +3,248 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TaskFlow - Hệ thống Quản lý Công việc & Theo dõi Tiến độ Dự án Kanban</title>
+  <title>TaskFlow — Quản lý Công việc & Tiến độ Dự án Kanban</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/kieu_dang/giao_dien_chinh.css" />
 </head>
 <body>
 
   <!-- Hộp thông báo nổi (Toast) -->
-  <div id="hopThongBao" class="hop-thong-bao"></div>
+  <div id="hopThongBao" class="hop-thong-bao" aria-live="polite"></div>
 
-  <!-- ==================== 1. MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ ==================== -->
+  <!-- ==================== 1. MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ (CHIA 2 CỘT HIỆN ĐẠI) ==================== -->
   <section id="manHinhXacThuc" class="khung-xac-thuc">
-    <div class="the-xac-thuc">
-      <div class="bieu-tuong-xac-thuc">
-        <span class="nhan-logo">TF</span>
-        <div>
-          <div class="ten-thuong-hieu">TaskFlow Kanban</div>
-          <div class="mo-ta-thuong-hieu">Hệ thống quản lý công việc & theo dõi tiến độ dự án</div>
+    <div class="vo-xac-thuc">
+      <!-- Cột trái: Giới thiệu trực quan TaskFlow -->
+      <div class="cot-gioi-thieu-xac-thuc">
+        <div class="vong-sang-nen vong-sang-1"></div>
+        <div class="vong-sang-nen vong-sang-2"></div>
+
+        <div class="dau-gioi-thieu">
+          <div class="bieu-tuong-thuong-hieu-lon">
+            <span class="nhan-logo logo-lon">TF</span>
+            <div>
+              <div class="ten-thuong-hieu-sang">TaskFlow</div>
+              <div class="phu-de-thuong-hieu-sang">Kanban Project Workspace</div>
+            </div>
+          </div>
+          <span class="nhan-phien-ban">Phiên bản 2.0</span>
+        </div>
+
+        <div class="noi-dung-gioi-thieu">
+          <h1 class="tieu-de-chao-mung">Điều phối công việc trực quan, làm chủ tiến độ từng dự án.</h1>
+          <p class="mo-ta-chao-mung">
+            Nền tảng quản lý công việc theo mô hình Kanban giúp nhóm cộng tác nhịp nhàng, theo dõi hạn chót và trực quan hóa hiệu suất theo thời gian thực.
+          </p>
+
+          <!-- Minh họa bảng Kanban thu nhỏ -->
+          <div class="minh-hoa-kanban" aria-hidden="true">
+            <div class="cot-minh-hoa">
+              <div class="dau-cot-minh-hoa"><span class="cham-cot cham-can-lam"></span>Cần làm <b>3</b></div>
+              <div class="the-minh-hoa">
+                <span class="vach-uu-tien vach-cam"></span>
+                <div class="dong-mo-phong dai"></div>
+                <div class="dong-mo-phong ngan"></div>
+              </div>
+              <div class="the-minh-hoa">
+                <span class="vach-uu-tien vach-xanh"></span>
+                <div class="dong-mo-phong vua"></div>
+              </div>
+            </div>
+            <div class="cot-minh-hoa">
+              <div class="dau-cot-minh-hoa"><span class="cham-cot cham-dang-lam"></span>Đang làm <b>2</b></div>
+              <div class="the-minh-hoa the-noi-bat">
+                <span class="vach-uu-tien vach-do"></span>
+                <div class="dong-mo-phong dai"></div>
+                <div class="thanh-tien-do-minh-hoa"><span style="width: 68%;"></span></div>
+              </div>
+            </div>
+            <div class="cot-minh-hoa">
+              <div class="dau-cot-minh-hoa"><span class="cham-cot cham-hoan-thanh"></span>Hoàn thành <b>5</b></div>
+              <div class="the-minh-hoa">
+                <span class="vach-uu-tien vach-la"></span>
+                <div class="dong-mo-phong vua"></div>
+                <div class="dong-mo-phong ngan"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="danh-sach-tinh-nang-noi-bat">
+            <div class="muc-tinh-nang">
+              <span class="bieu-tuong-tinh-nang">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="18" rx="1.5"/><rect x="11" y="3" width="5" height="12" rx="1.5"/><rect x="18" y="3" width="3" height="15" rx="1.5"/></svg>
+              </span>
+              <span>Bảng Kanban kéo thả &amp; Danh sách</span>
+            </div>
+            <div class="muc-tinh-nang">
+              <span class="bieu-tuong-tinh-nang">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              </span>
+              <span>Đính kèm tài liệu &amp; Bình luận</span>
+            </div>
+            <div class="muc-tinh-nang">
+              <span class="bieu-tuong-tinh-nang">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </span>
+              <span>Biểu đồ thống kê &amp; Xuất báo cáo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chan-gioi-thieu">
+          <span>TaskFlow — Đồ án 2 • Quản lý Dự án Kanban</span>
         </div>
       </div>
 
-      <div class="thanh-tab-xac-thuc">
-        <button id="nutTabDangNhap" class="nut-tab dang-chon" onclick="chuyenTabXacThuc('dang_nhap')">Đăng nhập</button>
-        <button id="nutTabDangKy" class="nut-tab" onclick="chuyenTabXacThuc('dang_ky')">Đăng ký tài khoản</button>
+      <!-- Cột phải: Thẻ Đăng nhập / Đăng ký -->
+      <div class="cot-bieu-mau-xac-thuc">
+        <div class="thanh-cong-cu-xac-thuc">
+          <div class="thuong-hieu-di-dong">
+            <span class="nhan-logo">TF</span>
+            <span class="ten-thuong-hieu">TaskFlow</span>
+          </div>
+          <button type="button" class="nut-bieu-tuong" onclick="chuyenDoiCheDoGiaoDien()" title="Chuyển chế độ Sáng / Tối">
+            <span class="icon-che-do-toi"></span>
+          </button>
+        </div>
+
+        <div class="the-xac-thuc">
+          <div class="dau-the-xac-thuc">
+            <h2 id="tieuDeChaoXacThuc">Chào mừng trở lại</h2>
+            <p id="moTaChaoXacThuc" class="chu-mo">Đăng nhập để tiếp tục quản lý các bảng Kanban của nhóm.</p>
+          </div>
+
+          <div class="thanh-tab-xac-thuc">
+            <button type="button" id="nutTabDangNhap" class="nut-tab dang-chon" onclick="chuyenTabXacThuc('dang_nhap')">Đăng nhập</button>
+            <button type="button" id="nutTabDangKy" class="nut-tab" onclick="chuyenTabXacThuc('dang_ky')">Đăng ký tài khoản</button>
+          </div>
+
+          <!-- Biểu mẫu Đăng nhập -->
+          <form id="bieuMauDangNhap" onsubmit="xuLyDangNhap(event)" autocomplete="off">
+            <div class="nhom-nhap">
+              <label for="oEmailDangNhap">Địa chỉ Email</label>
+              <div class="o-nhap-co-icon">
+                <svg class="icon-trong-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <input type="email" id="oEmailDangNhap" class="o-nhap" placeholder="nhapemail@domain.com" required />
+              </div>
+            </div>
+            <div class="nhom-nhap">
+              <label for="oMatKhauDangNhap">Mật khẩu</label>
+              <div class="o-nhap-co-icon">
+                <svg class="icon-trong-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" id="oMatKhauDangNhap" class="o-nhap" placeholder="Nhập mật khẩu của bạn..." required />
+                <button type="button" class="nut-an-hien-mk" onclick="daoHienMatKhau('oMatKhauDangNhap', this)" title="Hiện / ẩn mật khẩu" aria-label="Hiện hoặc ẩn mật khẩu">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="nut nut-chinh nut-rong nut-cao">
+              <span>Đăng nhập vào hệ thống</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </form>
+
+          <!-- Biểu mẫu Đăng ký -->
+          <form id="bieuMauDangKy" class="an" onsubmit="xuLyDangKy(event)" autocomplete="off">
+            <div class="nhom-nhap">
+              <label for="oHoTenDangKy">Họ và tên *</label>
+              <div class="o-nhap-co-icon">
+                <svg class="icon-trong-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="oHoTenDangKy" class="o-nhap" placeholder="Ví dụ: Nguyễn Văn A" required />
+              </div>
+            </div>
+            <div class="nhom-nhap">
+              <label for="oEmailDangKy">Địa chỉ Email *</label>
+              <div class="o-nhap-co-icon">
+                <svg class="icon-trong-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <input type="email" id="oEmailDangKy" class="o-nhap" placeholder="tenban@gmail.com" required />
+              </div>
+            </div>
+            <div class="nhom-nhap">
+              <label for="oVaiTroDangKy">Vai trò chuyên môn</label>
+              <select id="oVaiTroDangKy" class="o-nhap">
+                <option value="Lập trình Fullstack">Lập trình Fullstack</option>
+                <option value="Lập trình Frontend">Lập trình Frontend</option>
+                <option value="Lập trình Backend">Lập trình Backend</option>
+                <option value="Quản lý dự án">Quản lý dự án</option>
+                <option value="Kiểm thử QA">Kiểm thử QA</option>
+                <option value="Thiết kế UI/UX">Thiết kế UI/UX</option>
+              </select>
+            </div>
+            <div class="nhom-nhap">
+              <label for="oMatKhauDangKy">Mật khẩu (tối thiểu 6 ký tự) *</label>
+              <div class="o-nhap-co-icon">
+                <svg class="icon-trong-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" id="oMatKhauDangKy" class="o-nhap" placeholder="Tạo mật khẩu an toàn..." minlength="6" required />
+                <button type="button" class="nut-an-hien-mk" onclick="daoHienMatKhau('oMatKhauDangKy', this)" title="Hiện / ẩn mật khẩu" aria-label="Hiện hoặc ẩn mật khẩu">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="nut nut-chinh nut-rong nut-cao">
+              <span>Tạo tài khoản &amp; Truy cập ngay</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </form>
+        </div>
       </div>
-
-      <!-- Biểu mẫu Đăng nhập -->
-      <form id="bieuMauDangNhap" onsubmit="xuLyDangNhap(event)" autocomplete="off">
-        <div class="nhom-nhap">
-          <label for="oEmailDangNhap">Địa chỉ Email</label>
-          <input type="email" id="oEmailDangNhap" class="o-nhap" placeholder="Nhập địa chỉ email của bạn..." required />
-        </div>
-        <div class="nhom-nhap">
-          <label for="oMatKhauDangNhap">Mật khẩu</label>
-          <input type="password" id="oMatKhauDangNhap" class="o-nhap" placeholder="Nhập mật khẩu..." required />
-        </div>
-        <button type="submit" class="nut nut-chinh nut-rong">Đăng nhập vào hệ thống</button>
-      </form>
-
-      <!-- Biểu mẫu Đăng ký -->
-      <form id="bieuMauDangKy" class="an" onsubmit="xuLyDangKy(event)" autocomplete="off">
-        <div class="nhom-nhap">
-          <label for="oHoTenDangKy">Họ và tên *</label>
-          <input type="text" id="oHoTenDangKy" class="o-nhap" placeholder="Ví dụ: Nguyễn Văn A" required />
-        </div>
-        <div class="nhom-nhap">
-          <label for="oEmailDangKy">Địa chỉ Email *</label>
-          <input type="email" id="oEmailDangKy" class="o-nhap" placeholder="tenban@gmail.com" required />
-        </div>
-        <div class="nhom-nhap">
-          <label for="oVaiTroDangKy">Vai trò chuyên môn</label>
-          <select id="oVaiTroDangKy" class="o-nhap">
-            <option value="Lập trình Fullstack">Lập trình Fullstack</option>
-            <option value="Lập trình Frontend">Lập trình Frontend</option>
-            <option value="Lập trình Backend">Lập trình Backend</option>
-            <option value="Quản lý dự án">Quản lý dự án</option>
-            <option value="Kiểm thử QA">Kiểm thử QA</option>
-            <option value="Thiết kế UI/UX">Thiết kế UI/UX</option>
-          </select>
-        </div>
-        <div class="nhom-nhap">
-          <label for="oMatKhauDangKy">Mật khẩu (tối thiểu 6 ký tự) *</label>
-          <input type="password" id="oMatKhauDangKy" class="o-nhap" placeholder="Nhập mật khẩu..." minlength="6" required />
-        </div>
-        <button type="submit" class="nut nut-chinh nut-rong">Tạo tài khoản & Truy cập ngay</button>
-      </form>
     </div>
   </section>
 
   <!-- ==================== 2. GIAO DIỆN LÀM VIỆC CHÍNH ==================== -->
   <div id="manHinhUngDung" class="bo-cuc-ung-dung an">
-    <!-- Thanh bên trái: Danh sách dự án -->
-    <aside class="thanh-ben">
+    <!-- Lớp phủ cho thanh bên trên màn hình nhỏ -->
+    <div id="lopPhuThanhBen" class="lop-phu-thanh-ben an" onclick="dongMoThanhBenDiDong(false)"></div>
+
+    <!-- Thanh bên trái: Không gian làm việc & Danh sách dự án -->
+    <aside id="thanhBenChinh" class="thanh-ben">
       <div class="dau-thanh-ben">
-        <span class="nhan-logo">TF</span>
-        <div>
-          <div class="ten-ung-dung">TaskFlow</div>
-          <div class="phu-de-ung-dung">Quản lý dự án Kanban</div>
+        <div class="nhom-thuong-hieu-ben">
+          <span class="nhan-logo">TF</span>
+          <div>
+            <div class="ten-ung-dung">TaskFlow</div>
+            <div class="phu-de-ung-dung">Kanban Workspace</div>
+          </div>
         </div>
+        <button type="button" class="nut-dong-thanh-ben-di-dong" onclick="dongMoThanhBenDiDong(false)" title="Đóng thanh bên">✕</button>
       </div>
 
       <div class="trang-thai-csdl" id="hienThiTrangThaiCsdl">
         <span class="cham-trang-thai"></span>
-        <span>Đang kiểm tra CSDL...</span>
+        <span class="chu-trang-thai-csdl">Đang kiểm tra CSDL...</span>
+      </div>
+
+      <!-- Thẻ tổng quan nhanh không gian làm việc -->
+      <div class="the-tong-quan-ben">
+        <div class="o-tom-tat-ben">
+          <span class="nhan-tom-tat-ben">Dự án</span>
+          <strong id="tongSoDuAnBen">0</strong>
+        </div>
+        <div class="vach-chia-ben"></div>
+        <div class="o-tom-tat-ben">
+          <span class="nhan-tom-tat-ben">Thành viên</span>
+          <strong id="tongSoThanhVienHeThong">0</strong>
+        </div>
       </div>
 
       <div class="tieu-de-nhom-menu">
         <span>Dự án của tôi</span>
-        <button class="nut nut-chinh nut-nho" onclick="moHopThoaiDuAn()">+ Tạo mới</button>
+        <button type="button" class="nut-tao-du-an-ben" onclick="moHopThoaiDuAn()" title="Tạo dự án mới">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span>Tạo mới</span>
+        </button>
       </div>
 
       <ul id="danhSachDuAn" class="danh-sach-du-an"></ul>
+
+      <!-- Gợi ý phím tắt tinh gọn -->
+      <div class="goi-y-phim-tat">
+        <span><kbd>N</kbd> Thêm việc</span>
+        <span><kbd>/</kbd> Tìm kiếm</span>
+        <span><kbd>Esc</kbd> Đóng</span>
+      </div>
 
       <div class="chan-thanh-ben">
         <div class="thong-tin-tai-khoan">
@@ -102,54 +254,128 @@
             <div id="vaiTroNguoiDungHienTai" class="vai-tro-nguoi-dung">Thành viên</div>
           </div>
         </div>
-        <button class="nut nut-phu nut-nho" onclick="xuLyDangXuat()">Đăng xuất</button>
+        <button type="button" class="nut-dang-xuat-ben" onclick="xuLyDangXuat()" title="Đăng xuất">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
       </div>
     </aside>
 
     <!-- Vùng làm việc chính -->
     <main class="khu-vuc-chinh">
-      <!-- Thanh tiêu đề dự án -->
+      <!-- Thanh tiêu đề dự án (Command Center) -->
       <header class="thanh-tren">
-        <div class="thong-tin-du-an-dau">
-          <div class="dong-ten-du-an">
-            <h1 id="tenDuAnDangChon">Đang tải dự án...</h1>
-            <button class="nut nut-vien nut-nho khong-in" onclick="moHopThoaiSuaDuAn()" title="Chỉnh sửa thông tin dự án">✏️ Sửa dự án</button>
+        <div class="nhom-trai-thanh-tren">
+          <button type="button" class="nut-mo-menu-di-dong khong-in" onclick="dongMoThanhBenDiDong(true)" title="Mở danh sách dự án">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="thong-tin-du-an-dau">
+            <div class="dong-ten-du-an">
+              <span id="nhanMaKyHieuDuAn" class="nhan-ma-du-an">TF</span>
+              <h1 id="tenDuAnDangChon">Đang tải dự án...</h1>
+              <button type="button" class="nut nut-vien nut-nho khong-in" onclick="moHopThoaiSuaDuAn()" title="Chỉnh sửa thông tin dự án">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                <span>Sửa</span>
+              </button>
+            </div>
+            <div id="moTaDuAnDangChon" class="mo-ta-du-an"></div>
           </div>
-          <div id="moTaDuAnDangChon" class="mo-ta-du-an"></div>
         </div>
 
         <div class="nhom-hanh-dong-dau khong-in">
-          <div class="bo-chuyen-che-do">
-            <button id="nutXemKanban" class="nut-che-do dang-chon" onclick="chuyenCheDoXem('kanban')">📋 Bảng Kanban</button>
-            <button id="nutXemThongKe" class="nut-che-do" onclick="chuyenCheDoXem('thong_ke')">📊 Thống kê tiến độ</button>
+          <div class="bo-chuyen-che-do" role="tablist">
+            <button type="button" id="nutXemKanban" class="nut-che-do dang-chon" onclick="chuyenCheDoXem('kanban')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="4" height="15" rx="1"/></svg>
+              <span>Kanban</span>
+            </button>
+            <button type="button" id="nutXemDanhSach" class="nut-che-do" onclick="chuyenCheDoXem('danh_sach')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Danh sách</span>
+            </button>
+            <button type="button" id="nutXemThongKe" class="nut-che-do" onclick="chuyenCheDoXem('thong_ke')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+              <span>Thống kê</span>
+            </button>
           </div>
-          <button class="nut nut-phu" onclick="moHopThoaiThanhVien()">👥 Thành viên (<span id="soLuongThanhVien">0</span>)</button>
-          <button class="nut nut-chinh" onclick="moHopThoaiTaoCongViec('can_lam')">+ Thêm công việc</button>
+
+          <button type="button" class="nut nut-vien" onclick="moHopThoaiThanhVien()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Thành viên (<span id="soLuongThanhVien">0</span>)</span>
+          </button>
+
+          <button type="button" class="nut-bieu-tuong" onclick="chuyenDoiCheDoGiaoDien()" title="Chuyển chế độ Sáng / Tối">
+            <span class="icon-che-do-toi"></span>
+          </button>
+
+          <button type="button" class="nut nut-chinh" onclick="moHopThoaiTaoCongViec('can_lam')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span>Thêm công việc</span>
+          </button>
         </div>
       </header>
 
-      <!-- Thanh tìm kiếm & bộ lọc -->
-      <div id="thanhBoLoc" class="thanh-bo-loc khong-in">
-        <div class="nhom-loc-trai">
-          <input
-            type="text"
-            id="oTimKiemCongViec"
-            class="o-nhap o-tim-kiem"
-            placeholder="🔍 Tìm kiếm tiêu đề hoặc mô tả công việc..."
-            oninput="veBangKanban()"
-          />
-          <select id="locDoUuTien" class="o-nhap o-loc" onchange="veBangKanban()">
-            <option value="tat_ca">Tất cả độ ưu tiên</option>
-            <option value="khan_cap">🔥 Khẩn cấp (Urgent)</option>
-            <option value="cao">⚡ Cao (High)</option>
-            <option value="trung_binh">🔹 Trung bình (Medium)</option>
-            <option value="thap">🌱 Thấp (Low)</option>
-          </select>
-          <select id="locNguoiPhuTrach" class="o-nhap o-loc" onchange="veBangKanban()">
-            <option value="tat_ca">Tất cả thành viên</option>
-          </select>
+      <!-- Dải tóm tắt tiến độ dự án & Bộ lọc thông minh -->
+      <div id="thanhBoLoc" class="thanh-bo-loc-nang-cap khong-in">
+        <div class="dong-tien-do-du-an-nhanh">
+          <div class="khoi-tien-do-nhanh">
+            <span class="nhan-tien-do-nhanh">Tiến độ dự án</span>
+            <div class="ray-tien-do-nhanh">
+              <div id="thanhTienDoNhanhDuAn" class="muc-tien-do-nhanh" style="width: 0%;"></div>
+            </div>
+            <strong id="chuTienDoNhanhDuAn" class="gia-tri-tien-do-nhanh">0%</strong>
+          </div>
+
+          <div class="nhom-chip-loc-nhanh">
+            <button type="button" class="chip-loc-nhanh dang-chon" data-loc-nhanh="tat_ca" onclick="chonLocNhanh('tat_ca')">
+              Tất cả <span id="demLocTatCa" class="so-chip">0</span>
+            </button>
+            <button type="button" class="chip-loc-nhanh" data-loc-nhanh="cua_toi" onclick="chonLocNhanh('cua_toi')">
+              Việc của tôi <span id="demLocCuaToi" class="so-chip">0</span>
+            </button>
+            <button type="button" class="chip-loc-nhanh chip-canh-bao" data-loc-nhanh="qua_han" onclick="chonLocNhanh('qua_han')">
+              Quá hạn <span id="demLocQuaHan" class="so-chip">0</span>
+            </button>
+            <button type="button" class="chip-loc-nhanh" data-loc-nhanh="uu_tien_cao" onclick="chonLocNhanh('uu_tien_cao')">
+              Ưu tiên cao <span id="demLocUuTienCao" class="so-chip">0</span>
+            </button>
+          </div>
+
+          <div id="thanhAnhThanhVien" class="nhom-anh-thanh-vien"></div>
         </div>
-        <div id="thanhAnhThanhVien" class="nhom-anh-thanh-vien"></div>
+
+        <div class="dong-tim-kiem-bo-loc">
+          <div class="nhom-loc-trai">
+            <div class="o-nhap-co-icon o-tim-kiem-boc">
+              <svg class="icon-trong-o" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input
+                type="text"
+                id="oTimKiemCongViec"
+                class="o-nhap o-tim-kiem"
+                placeholder="Tìm kiếm tiêu đề, mô tả công việc... (Nhấn /)"
+                oninput="veGiaoDienCongViec()"
+              />
+            </div>
+
+            <select id="locDoUuTien" class="o-nhap o-loc" onchange="veGiaoDienCongViec()">
+              <option value="tat_ca">Tất cả độ ưu tiên</option>
+              <option value="khan_cap">Khẩn cấp (Urgent)</option>
+              <option value="cao">Cao (High)</option>
+              <option value="trung_binh">Trung bình (Medium)</option>
+              <option value="thap">Thấp (Low)</option>
+            </select>
+
+            <select id="locNguoiPhuTrach" class="o-nhap o-loc" onchange="veGiaoDienCongViec()">
+              <option value="tat_ca">Tất cả thành viên</option>
+            </select>
+
+            <select id="sapXepCongViec" class="o-nhap o-loc-nho" onchange="veGiaoDienCongViec()">
+              <option value="mac_dinh">Sắp xếp: Mặc định</option>
+              <option value="han_chot">Sắp xếp: Hạn chót gần nhất</option>
+              <option value="uu_tien">Sắp xếp: Ưu tiên cao → thấp</option>
+            </select>
+
+            <button type="button" id="nutXoaBoLoc" class="nut nut-vien nut-nho an" onclick="datLaiBoLoc()">Xóa bộ lọc</button>
+          </div>
+        </div>
       </div>
 
       <!-- PHẦN A: BẢNG KANBAN KÉO THẢ 3 CỘT -->
@@ -157,7 +383,7 @@
         <div class="bang-kanban">
           <!-- Cột 1: Cần làm (To Do) -->
           <div
-            class="cot-kanban"
+            class="cot-kanban cot-can-lam"
             data-trang-thai="can_lam"
             ondragover="xuLyKeoQua(event)"
             ondragleave="xuLyRoiKhoiCot(event)"
@@ -166,17 +392,21 @@
             <div class="dau-cot-kanban">
               <div class="tieu-de-cot">
                 <span class="cham-cot cham-can-lam"></span>
-                <span>CẦN LÀM (TO DO)</span>
+                <span>Cần làm</span>
+                <span class="phu-de-cot">To Do</span>
               </div>
               <span id="dem-can_lam" class="bo-dem-cot">0</span>
             </div>
             <div id="danh-sach-can_lam" class="danh-sach-the"></div>
-            <button class="nut-them-nhanh" onclick="moHopThoaiTaoCongViec('can_lam')">+ Thêm thẻ vào Cần làm</button>
+            <button type="button" class="nut-them-nhanh" onclick="moHopThoaiTaoCongViec('can_lam')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Thêm thẻ vào Cần làm</span>
+            </button>
           </div>
 
           <!-- Cột 2: Đang thực hiện (In Progress) -->
           <div
-            class="cot-kanban"
+            class="cot-kanban cot-dang-lam"
             data-trang-thai="dang_thuc_hien"
             ondragover="xuLyKeoQua(event)"
             ondragleave="xuLyRoiKhoiCot(event)"
@@ -185,17 +415,21 @@
             <div class="dau-cot-kanban">
               <div class="tieu-de-cot">
                 <span class="cham-cot cham-dang-lam"></span>
-                <span>ĐANG THỰC HIỆN (IN PROGRESS)</span>
+                <span>Đang thực hiện</span>
+                <span class="phu-de-cot">In Progress</span>
               </div>
-              <span id="dem-dang_thuc_hien" class="bo-dem-cot">0</span>
+              <span id="dem-dang_thuc_hien" class="bo-dem-cot" title="Giới hạn WIP khuyến nghị: tối đa 5 việc">0</span>
             </div>
             <div id="danh-sach-dang_thuc_hien" class="danh-sach-the"></div>
-            <button class="nut-them-nhanh" onclick="moHopThoaiTaoCongViec('dang_thuc_hien')">+ Thêm thẻ vào Đang thực hiện</button>
+            <button type="button" class="nut-them-nhanh" onclick="moHopThoaiTaoCongViec('dang_thuc_hien')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Thêm thẻ vào Đang thực hiện</span>
+            </button>
           </div>
 
           <!-- Cột 3: Hoàn thành (Done) -->
           <div
-            class="cot-kanban"
+            class="cot-kanban cot-hoan-thanh"
             data-trang-thai="hoan_thanh"
             ondragover="xuLyKeoQua(event)"
             ondragleave="xuLyRoiKhoiCot(event)"
@@ -204,12 +438,45 @@
             <div class="dau-cot-kanban">
               <div class="tieu-de-cot">
                 <span class="cham-cot cham-hoan-thanh"></span>
-                <span>HOÀN THÀNH (DONE)</span>
+                <span>Hoàn thành</span>
+                <span class="phu-de-cot">Done</span>
               </div>
               <span id="dem-hoan_thanh" class="bo-dem-cot">0</span>
             </div>
             <div id="danh-sach-hoan_thanh" class="danh-sach-the"></div>
-            <button class="nut-them-nhanh" onclick="moHopThoaiTaoCongViec('hoan_thanh')">+ Thêm thẻ vào Hoàn thành</button>
+            <button type="button" class="nut-them-nhanh" onclick="moHopThoaiTaoCongViec('hoan_thanh')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Thêm thẻ vào Hoàn thành</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHẦN A2: CHẾ ĐỘ XEM DANH SÁCH (LIST VIEW) -->
+      <section id="khuVucDanhSach" class="noi-dung-lam-viec an">
+        <div class="khung-danh-sach-bang">
+          <div class="dau-khung-bang">
+            <div>
+              <h2>Danh sách Công việc Dự án</h2>
+              <p class="chu-mo">Cập nhật nhanh trạng thái trực tiếp trên bảng hoặc nhấp vào từng dòng để xem chi tiết.</p>
+            </div>
+            <span id="tongKetQuaDanhSach" class="nhan-thong-ke-nho">0 công việc</span>
+          </div>
+          <div class="khung-bang-cuon">
+            <table class="bang-du-lieu bang-cong-viec-danh-sach">
+              <thead>
+                <tr>
+                  <th style="min-width: 260px;">Công việc</th>
+                  <th style="width: 170px;">Trạng thái</th>
+                  <th style="width: 125px;">Độ ưu tiên</th>
+                  <th style="width: 175px;">Người phụ trách</th>
+                  <th style="width: 145px;">Hạn chót</th>
+                  <th style="width: 105px;">Tệp / Trao đổi</th>
+                  <th style="width: 90px; text-align: right;">Chi tiết</th>
+                </tr>
+              </thead>
+              <tbody id="thanBangDanhSachCongViec"></tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -218,156 +485,241 @@
       <section id="khuVucThongKe" class="noi-dung-lam-viec an">
         <div class="dau-bao-cao">
           <div>
-            <h2>Báo cáo Thống kê Tiến độ Dự án</h2>
-            <p class="chu-mo">Tổng hợp tỷ lệ hoàn thành, phân bổ công việc, cảnh báo trễ hạn và hiệu suất từng thành viên</p>
+            <h2>Báo cáo Thống kê &amp; Phân tích Tiến độ</h2>
+            <p class="chu-mo">Trực quan hóa tỷ lệ hoàn thành, biểu đồ phân bổ công việc, cảnh báo trễ hạn và hiệu suất từng thành viên.</p>
           </div>
-          <button class="nut nut-chinh khong-in" onclick="window.print()">🖨️ In / Xuất báo cáo PDF</button>
+          <div class="nhom-nut-bao-cao khong-in">
+            <button type="button" class="nut nut-vien" onclick="xuatBaoCaoCsv()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Xuất CSV (Excel)</span>
+            </button>
+            <button type="button" class="nut nut-chinh" onclick="window.print()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>In / Xuất PDF</span>
+            </button>
+          </div>
         </div>
 
+        <!-- 4 Thẻ chỉ số Bento KPI -->
         <div class="luoi-chi-so">
-          <div class="the-chi-so">
-            <div class="nhan-chi-so">Tổng số công việc</div>
+          <div class="the-chi-so kpi-tong">
+            <div class="dau-the-chi-so">
+              <span class="nhan-chi-so">Tổng số công việc</span>
+              <span class="icon-kpi nen-kpi-tim">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+            </div>
             <div id="chiSoTong" class="gia-tri-chi-so">0</div>
+            <div id="phuDeChiSoTong" class="phu-de-kpi">Trong dự án hiện tại</div>
           </div>
-          <div class="the-chi-so">
-            <div class="nhan-chi-so">Tỷ lệ hoàn thành dự án</div>
+
+          <div class="the-chi-so kpi-hoan-thanh">
+            <div class="dau-the-chi-so">
+              <span class="nhan-chi-so">Tỷ lệ hoàn thành</span>
+              <span class="icon-kpi nen-kpi-la">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+            </div>
             <div id="chiSoTyLe" class="gia-tri-chi-so mau-xanh-la">0%</div>
+            <div id="phuDeChiSoTyLe" class="phu-de-kpi">0 công việc đã xong</div>
           </div>
-          <div class="the-chi-so">
-            <div class="nhan-chi-so">Đang thực hiện (In Progress)</div>
+
+          <div class="the-chi-so kpi-dang-lam">
+            <div class="dau-the-chi-so">
+              <span class="nhan-chi-so">Đang thực hiện</span>
+              <span class="icon-kpi nen-kpi-xanh">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+            </div>
             <div id="chiSoDangLam" class="gia-tri-chi-so mau-xanh-duong">0</div>
+            <div id="phuDeChiSoDangLam" class="phu-de-kpi">0 việc đang chờ làm</div>
           </div>
-          <div class="the-chi-so">
-            <div class="nhan-chi-so">Công việc trễ hạn (Overdue)</div>
+
+          <div class="the-chi-so kpi-qua-han">
+            <div class="dau-the-chi-so">
+              <span class="nhan-chi-so">Công việc trễ hạn</span>
+              <span class="icon-kpi nen-kpi-do">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+            </div>
             <div id="chiSoQuaHan" class="gia-tri-chi-so mau-do">0</div>
+            <div id="phuDeChiSoQuaHan" class="phu-de-kpi">Cần ưu tiên xử lý</div>
           </div>
         </div>
 
-        <div class="luoi-bang-thong-ke">
+        <!-- Hàng biểu đồ trực quan Chart.js -->
+        <div class="luoi-bieu-do-truc-quan">
           <div class="khung-thong-ke">
-            <h3>Phân bổ theo Trạng thái & Độ ưu tiên</h3>
-            <div id="bieuDoTrangThai"></div>
-            <hr class="duong-ngan" />
-            <div id="bieuDoDoUuTien"></div>
+            <div class="dau-khung-thong-ke">
+              <h3>Biểu đồ Phân bổ Trạng thái</h3>
+              <span class="nhan-thong-ke-nho">Doughnut Chart</span>
+            </div>
+            <div class="vung-canvas-bieu-do vung-tron">
+              <canvas id="canvasBieuDoTrangThai"></canvas>
+            </div>
+            <div id="bieuDoTrangThai" class="danh-sach-thanh-tien-do-nho"></div>
           </div>
 
           <div class="khung-thong-ke">
-            <h3>⚠️ Cảnh báo Công việc Quá hạn</h3>
+            <div class="dau-khung-thong-ke">
+              <h3>Phân bổ theo Mức độ Ưu tiên</h3>
+              <span class="nhan-thong-ke-nho">Bar Chart</span>
+            </div>
+            <div class="vung-canvas-bieu-do">
+              <canvas id="canvasBieuDoUuTien"></canvas>
+            </div>
+            <div id="bieuDoDoUuTien" class="danh-sach-thanh-tien-do-nho"></div>
+          </div>
+        </div>
+
+        <!-- Cảnh báo quá hạn & Bảng hiệu suất thành viên -->
+        <div class="luoi-bang-thong-ke" style="margin-top: 20px;">
+          <div class="khung-thong-ke">
+            <div class="dau-khung-thong-ke">
+              <h3>Cảnh báo Công việc Quá hạn</h3>
+              <span class="nhan-thong-ke-nho nhan-do-nhat">Nhấp để mở thẻ</span>
+            </div>
             <div id="danhSachQuaHan"></div>
           </div>
-        </div>
 
-        <div class="khung-thong-ke" style="margin-top: 20px;">
-          <h3>👥 Hiệu suất & Tiến độ theo Thành viên Nhóm</h3>
-          <div class="khung-bang-cuon">
-            <table class="bang-du-lieu">
-              <thead>
-                <tr>
-                  <th>Thành viên</th>
-                  <th>Vai trò trong dự án</th>
-                  <th>Được giao</th>
-                  <th>Cần làm</th>
-                  <th>Đang làm</th>
-                  <th>Hoàn thành</th>
-                  <th>Tỷ lệ hoàn thành</th>
-                </tr>
-              </thead>
-              <tbody id="thanBangThanhVien"></tbody>
-            </table>
+          <div class="khung-thong-ke">
+            <div class="dau-khung-thong-ke">
+              <h3>Hiệu suất &amp; Tiến độ theo Thành viên</h3>
+              <span class="nhan-thong-ke-nho">Team Workload</span>
+            </div>
+            <div class="khung-bang-cuon">
+              <table class="bang-du-lieu">
+                <thead>
+                  <tr>
+                    <th>Thành viên</th>
+                    <th>Vai trò</th>
+                    <th>Giao</th>
+                    <th>Cần làm</th>
+                    <th>Đang làm</th>
+                    <th>Xong</th>
+                    <th style="min-width: 130px;">Tiến độ</th>
+                  </tr>
+                </thead>
+                <tbody id="thanBangThanhVien"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- ==================== 3. HỘP THOẠI CHI TIẾT CÔNG VIỆC ==================== -->
-  <div id="hopThoaiCongViec" class="nen-hop-thoai an">
-    <div class="noi-dung-hop-thoai">
+  <!-- ==================== 3. HỘP THOẠI CHI TIẾT CÔNG VIỆC (2 CỘT SAAS) ==================== -->
+  <div id="hopThoaiCongViec" class="nen-hop-thoai an" onclick="xuLyBamNenHopThoai(event, 'hopThoaiCongViec')">
+    <div class="noi-dung-hop-thoai hop-thoai-cong-viec-rong">
       <div class="dau-hop-thoai">
-        <h2 id="tieuDeHopThoaiCongViec">Chi tiết Công việc</h2>
-        <button class="nut nut-phu nut-nho" onclick="dongHopThoaiCongViec()">✕ Đóng</button>
+        <div class="tieu-de-hop-thoai-nhom">
+          <span id="nhanMaCongViecModal" class="nhan-ma-du-an an">TASK</span>
+          <h2 id="tieuDeHopThoaiCongViec">Chi tiết Công việc</h2>
+        </div>
+        <button type="button" class="nut-dong-modal" onclick="dongHopThoaiCongViec()" aria-label="Đóng">✕</button>
       </div>
 
       <form id="bieuMauCongViec" onsubmit="xuLyLuuCongViec(event)">
         <input type="hidden" id="oMaCongViec" />
 
-        <div class="nhom-nhap">
-          <label for="oTieuDeCongViec">Tiêu đề công việc *</label>
-          <input type="text" id="oTieuDeCongViec" class="o-nhap" required placeholder="Nhập tên công việc cần thực hiện..." />
-        </div>
+        <div class="bo-cuc-modal-cong-viec">
+          <!-- Cột trái: Tiêu đề, Mô tả, Tệp đính kèm, Bình luận -->
+          <div class="cot-trai-modal-cv">
+            <div class="nhom-nhap">
+              <label for="oTieuDeCongViec">Tiêu đề công việc *</label>
+              <input type="text" id="oTieuDeCongViec" class="o-nhap o-nhap-tieu-de" required placeholder="Nhập tên công việc cần thực hiện..." />
+            </div>
 
-        <div class="luoi-hai-cot">
-          <div class="nhom-nhap">
-            <label for="oTrangThaiCongViec">Trạng thái cột Kanban</label>
-            <select id="oTrangThaiCongViec" class="o-nhap">
-              <option value="can_lam">Cần làm (To Do)</option>
-              <option value="dang_thuc_hien">Đang thực hiện (In Progress)</option>
-              <option value="hoan_thanh">Hoàn thành (Done)</option>
-            </select>
-          </div>
-          <div class="nhom-nhap">
-            <label for="oDoUuTienCongViec">Mức độ ưu tiên</label>
-            <select id="oDoUuTienCongViec" class="o-nhap">
-              <option value="thap">🌱 Thấp (Low)</option>
-              <option value="trung_binh">🔹 Trung bình (Medium)</option>
-              <option value="cao">⚡ Cao (High)</option>
-              <option value="khan_cap">🔥 Khẩn cấp (Urgent)</option>
-            </select>
-          </div>
-        </div>
+            <div class="nhom-nhap">
+              <label for="oMoTaCongViec">Mô tả chi tiết</label>
+              <textarea id="oMoTaCongViec" class="o-nhap" rows="4" placeholder="Mô tả yêu cầu nghiệp vụ, tiêu chí nghiệm thu, đầu ra mong muốn..."></textarea>
+            </div>
 
-        <div class="luoi-hai-cot">
-          <div class="nhom-nhap">
-            <label for="oNguoiPhuTrach">Phân công thành viên</label>
-            <select id="oNguoiPhuTrach" class="o-nhap"></select>
-          </div>
-          <div class="nhom-nhap">
-            <label for="oHanChot">Hạn chót (Deadline)</label>
-            <input type="date" id="oHanChot" class="o-nhap" />
-          </div>
-        </div>
+            <!-- Phần Đính kèm tài liệu & Bình luận (hiển thị khi xem công việc đã tồn tại) -->
+            <div id="khuVucBoSungCongViec" class="khu-vuc-bo-sung an">
+              <div class="khoi-bo-sung">
+                <div class="tieu-de-phu-cong-viec">
+                  <h3>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    <span>Tài liệu đính kèm (<span id="soLuongTepDinhKem">0</span>)</span>
+                  </h3>
+                  <label class="nut nut-vien nut-nho nut-tai-tep">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Tải tệp lên</span>
+                    <input type="file" id="oChonTepDinhKem" style="display: none;" onchange="xuLyTaiLenTep(event)" />
+                  </label>
+                </div>
+                <ul id="danhSachTepDinhKem" class="danh-sach-muc"></ul>
+              </div>
 
-        <div class="nhom-nhap">
-          <label for="oMoTaCongViec">Mô tả chi tiết</label>
-          <textarea id="oMoTaCongViec" class="o-nhap" rows="3" placeholder="Mô tả yêu cầu nghiệp vụ, đầu ra mong muốn..."></textarea>
-        </div>
+              <div class="khoi-bo-sung">
+                <h3 class="tieu-de-nho-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span>Bình luận &amp; Trao đổi tiến độ</span>
+                </h3>
+                <ul id="danhSachBinhLuan" class="danh-sach-muc danh-sach-binh-luan"></ul>
+                <div class="dong-gui-binh-luan">
+                  <input type="text" id="oNoiDungBinhLuan" class="o-nhap" placeholder="Viết bình luận và nhấn Enter để gửi..." onkeydown="if(event.key==='Enter'){event.preventDefault();xuLyGuiBinhLuan();}" />
+                  <button type="button" class="nut nut-chinh" onclick="xuLyGuiBinhLuan()">Gửi</button>
+                </div>
+              </div>
+            </div>
+          </div>
 
-        <div class="chan-bieu-mau">
-          <button type="button" id="nutXoaCongViec" class="nut nut-nguy-hiem an" onclick="xuLyXoaCongViec()">🗑️ Xóa công việc</button>
-          <div class="nhom-nut-phai">
-            <button type="button" class="nut nut-phu" onclick="dongHopThoaiCongViec()">Hủy</button>
-            <button type="submit" class="nut nut-chinh">💾 Lưu công việc</button>
+          <!-- Cột phải: Thuộc tính công việc -->
+          <div class="cot-phai-modal-cv">
+            <div class="tieu-de-thuoc-tinh">Thuộc tính công việc</div>
+
+            <div class="nhom-nhap">
+              <label for="oTrangThaiCongViec">Trạng thái cột Kanban</label>
+              <select id="oTrangThaiCongViec" class="o-nhap">
+                <option value="can_lam">Cần làm (To Do)</option>
+                <option value="dang_thuc_hien">Đang thực hiện (In Progress)</option>
+                <option value="hoan_thanh">Hoàn thành (Done)</option>
+              </select>
+            </div>
+
+            <div class="nhom-nhap">
+              <label for="oDoUuTienCongViec">Mức độ ưu tiên</label>
+              <select id="oDoUuTienCongViec" class="o-nhap">
+                <option value="thap">Thấp (Low)</option>
+                <option value="trung_binh">Trung bình (Medium)</option>
+                <option value="cao">Cao (High)</option>
+                <option value="khan_cap">Khẩn cấp (Urgent)</option>
+              </select>
+            </div>
+
+            <div class="nhom-nhap">
+              <label for="oNguoiPhuTrach">Phân công thành viên</label>
+              <select id="oNguoiPhuTrach" class="o-nhap"></select>
+            </div>
+
+            <div class="nhom-nhap">
+              <label for="oHanChot">Hạn chót (Deadline)</label>
+              <input type="date" id="oHanChot" class="o-nhap" />
+            </div>
+
+            <div class="chan-cot-phai-cv">
+              <button type="submit" class="nut nut-chinh nut-rong">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                <span>Lưu công việc</span>
+              </button>
+              <button type="button" class="nut nut-vien nut-rong" onclick="dongHopThoaiCongViec()">Hủy bỏ</button>
+              <button type="button" id="nutXoaCongViec" class="nut nut-nguy-hiem nut-rong an" onclick="xuLyXoaCongViec()">Xóa công việc</button>
+            </div>
           </div>
         </div>
       </form>
-
-      <!-- Phần Đính kèm tài liệu & Bình luận (hiển thị khi xem chi tiết công việc đã tồn tại) -->
-      <div id="khuVucBoSungCongViec" class="khu-vuc-bo-sung an">
-        <div class="tieu-de-phu-cong-viec">
-          <h3>📎 Tài liệu đính kèm (<span id="soLuongTepDinhKem">0</span>)</h3>
-          <label class="nut nut-phu nut-nho">
-            + Tải tệp lên
-            <input type="file" id="oChonTepDinhKem" style="display: none;" onchange="xuLyTaiLenTep(event)" />
-          </label>
-        </div>
-        <ul id="danhSachTepDinhKem" class="danh-sach-muc"></ul>
-
-        <h3 style="margin-top: 18px; font-size: 14.5px;">💬 Bình luận & Trao đổi tiến độ</h3>
-        <ul id="danhSachBinhLuan" class="danh-sach-muc"></ul>
-        <div class="dong-gui-binh-luan">
-          <input type="text" id="oNoiDungBinhLuan" class="o-nhap" placeholder="Nhập nội dung trao đổi hoặc cập nhật tiến độ..." />
-          <button type="button" class="nut nut-chinh" onclick="xuLyGuiBinhLuan()">Gửi</button>
-        </div>
-      </div>
     </div>
   </div>
 
   <!-- ==================== 4. HỘP THOẠI TẠO / SỬA DỰ ÁN ==================== -->
-  <div id="hopThoaiDuAn" class="nen-hop-thoai an">
+  <div id="hopThoaiDuAn" class="nen-hop-thoai an" onclick="xuLyBamNenHopThoai(event, 'hopThoaiDuAn')">
     <div class="noi-dung-hop-thoai hop-thoai-vua">
       <div class="dau-hop-thoai">
         <h2 id="tieuDeHopThoaiDuAn">Tạo Dự án Mới</h2>
-        <button class="nut nut-phu nut-nho" onclick="dongHopThoaiDuAn()">✕</button>
+        <button type="button" class="nut-dong-modal" onclick="dongHopThoaiDuAn()" aria-label="Đóng">✕</button>
       </div>
       <form onsubmit="xuLyLuuDuAn(event)">
         <input type="hidden" id="oMaDuAnSua" />
@@ -390,24 +742,27 @@
           <textarea id="oMoTaDuAn" class="o-nhap" rows="3" placeholder="Tóm tắt mục tiêu và phạm vi dự án..."></textarea>
         </div>
         <div class="chan-bieu-mau">
-          <button type="button" id="nutXoaDuAn" class="nut nut-nguy-hiem an" onclick="xuLyXoaDuAn()">🗑️ Xóa dự án</button>
-          <button type="submit" class="nut nut-chinh" style="margin-left: auto;">💾 Lưu thông tin dự án</button>
+          <button type="button" id="nutXoaDuAn" class="nut nut-nguy-hiem an" onclick="xuLyXoaDuAn()">Xóa dự án</button>
+          <div class="nhom-nut-phai">
+            <button type="button" class="nut nut-vien" onclick="dongHopThoaiDuAn()">Hủy</button>
+            <button type="submit" class="nut nut-chinh">Lưu thông tin dự án</button>
+          </div>
         </div>
       </form>
     </div>
   </div>
 
   <!-- ==================== 5. HỘP THOẠI QUẢN LÝ THÀNH VIÊN NHÓM ==================== -->
-  <div id="hopThoaiThanhVien" class="nen-hop-thoai an">
+  <div id="hopThoaiThanhVien" class="nen-hop-thoai an" onclick="xuLyBamNenHopThoai(event, 'hopThoaiThanhVien')">
     <div class="noi-dung-hop-thoai hop-thoai-vua">
       <div class="dau-hop-thoai">
-        <h2>👥 Quản lý Thành viên Nhóm</h2>
-        <button class="nut nut-phu nut-nho" onclick="dongHopThoaiThanhVien()">✕</button>
+        <h2>Quản lý Thành viên Nhóm</h2>
+        <button type="button" class="nut-dong-modal" onclick="dongHopThoaiThanhVien()" aria-label="Đóng">✕</button>
       </div>
 
       <form onsubmit="xuLyThemThanhVien(event)" class="bieu-mau-them-thanh-vien">
         <select id="oChonThanhVienMoi" class="o-nhap"></select>
-        <input type="text" id="oVaiTroThanhVienMoi" class="o-nhap" style="width: 170px;" value="Lập trình viên" placeholder="Vai trò..." />
+        <input type="text" id="oVaiTroThanhVienMoi" class="o-nhap" style="width: 175px;" value="Lập trình viên" placeholder="Vai trò..." />
         <button type="submit" class="nut nut-chinh">+ Thêm</button>
       </form>
 
@@ -415,6 +770,8 @@
     </div>
   </div>
 
+  <!-- Thư viện Chart.js vẽ biểu đồ tương tác (tự động dự phòng nếu ngoại tuyến) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="/ma_nguon/goi_api.js"></script>
   <script src="/ma_nguon/ung_dung_chinh.js"></script>
   <script src="/ma_nguon/bang_kanban.js"></script>
